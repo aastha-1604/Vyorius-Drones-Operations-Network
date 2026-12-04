@@ -1,5 +1,5 @@
 <h1 align="center">
-  <strong>Vyorius Drones | Drone Operations & Collaboration Platform</strong>
+  <strong>Vyorius | DroneConnect | Drone Operations & Collaboration Platform</strong>
 </h1>
 
 A full-stack B2B drone operations and collaboration platform designed to streamline cross-company partnerships, mission management and data-driven fleet intelligence.
