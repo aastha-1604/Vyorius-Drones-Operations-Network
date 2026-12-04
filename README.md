@@ -1,7 +1,7 @@
 <div align="center">
 
 # 🚁 Vyorius Drone Operations Analytics
-### SQL • Python EDA • Power BI • AI Decision Support
+
 
 **15,000 missions | 62 fields | 680 drones | 450 customers | 2021–2026**
 
