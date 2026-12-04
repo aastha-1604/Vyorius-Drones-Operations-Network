@@ -1,240 +1,220 @@
-<div align="center">
+# DroneConnect | Drone Operations & Collaboration Platform
 
-# 🚁 Vyorius Drone Operations Analytics
+A full-stack B2B drone operations and collaboration platform designed to streamline cross-company partnerships, mission management and data-driven fleet intelligence.
 
+Built using React.js, TypeScript, Node.js and Express.js, DroneConnect integrates operational analytics with an interactive workspace for drone companies and operators.
 
-**15,000 missions | 62 fields | 680 drones | 450 customers | 2021–2026**
+## Business Problem
 
-![Project Banner](images/project_banner.png)
+The drone industry faces several operational challenges:
 
-</div>
+- Fragmented drone operations across manufacturers and service providers.
+- Limited visibility into potential collaboration opportunities.
+- Inefficient mission planning and operational coordination.
+- Difficulty monitoring fleet performance and operational KPIs.
+- Lack of centralized, data-driven decision-making systems.
 
-## Project Overview
-This portfolio project analyzes a synthetic drone-operations dataset modeled around enterprise fleet operations. It combines **SQL business analysis, Python EDA, Power BI dashboard design, KPI reporting, root-cause analysis and AI-assisted decision support**.
+DroneConnect addresses these challenges through a unified operations and collaboration platform.
 
-### Business questions solved
-1. How reliable is the fleet, and which manufacturers/models perform best?
-2. What causes failed and delayed missions?
-3. Which drones create the highest maintenance burden and downtime?
-4. Which industries, mission types and plans generate the strongest revenue/margin?
-5. Where is fleet capacity underused or overburdened?
-6. How can AI support maintenance prioritization and mission scheduling?
-7. How can multi-vendor telemetry be standardized for DJI, Autel, Parrot, PX4 and ArduPilot?
+## Key Features
 
-## Executive Results
-| KPI | Result |
-|---|---:|
-| Total missions | 15,000 |
-| Mission success rate | 83.77% |
-| Delay rate | 14.13% |
-| Failure rate | 1.43% |
-| Unique drones | 680 |
-| Unique customers | 450 |
-| Revenue | ₹176.97M |
-| Gross margin | ₹154.00M |
-| Gross margin % | 87.02% |
-| Avg battery health | 89.59% |
-| Maintenance due rate | 34.32% |
+### Operations Overview
 
-> **MRR note:** the source file contains mission-level revenue, not subscription invoices. The dashboard therefore uses **MRR Proxy / Monthly Revenue Trend**, not audited MRR.
+- Centralized operational dashboard.
+- Interactive KPI cards and performance visualizations.
+- Overview of partner companies, fleet capacity and mission activity.
 
-## Key Insights
-- **GPS degradation** is the largest failed-mission reason in the dataset; **high wind** is the next major failure driver.
-- Delays are dominated by **battery swaps, weather holds, operator queues and airspace approvals**.
-- **DJI** shows the highest mission success rate among the manufacturer groups in this dataset.
-- **Logistics** has the lowest observed success rate among industries and also the weakest gross-margin percentage of the industry groups.
-- Predictive-maintenance modeling can use battery health, charge cycles and days since service to flag service risk before mission assignment.
-- Fleet optimization is handled with a drone-level score balancing mission volume, success, battery health, gross margin, downtime and maintenance cost.
+### Partner Discovery & Collaboration
 
-## Dashboard Preview
-![Dashboard Preview](images/powerbi_dashboard_preview.png)
+- Searchable directory of drone service providers.
+- Sector-based filtering and capability discovery.
+- Company profiles with fleet size, location and operational expertise.
+- Collaboration request management and persistent local storage.
 
-The native `.pbix` file is not included because Power BI Desktop is required to author it. This repository includes:
-- exact **DAX measures**
-- a **page-by-page Power BI build guide**
-- a visual dashboard preview
-- a **hover-enabled interactive HTML dashboard** for GitHub Pages / portfolio presentations
+### Mission Management
 
-Open: `dashboard/interactive_dashboard.html`
+- Create, update and delete operational missions.
+- Monitor mission progress and execution status.
+- Filter missions based on operational requirements.
+- Manage mission assignments across partner companies.
 
-## AI / ML: What Was Actually Done
-### 1. Predictive Maintenance
-A Random Forest classifier predicts whether a drone record is **maintenance due** using only pre-maintenance features such as:
-- battery health
-- charge cycles
-- days since last service
-- manufacturer/model/platform
-- mission distance/duration
-- payload utilization
+### Fleet Intelligence & Analytics
 
-Holdout POC performance on this synthetic dataset:
-- **ROC-AUC: 0.987**
-- **Accuracy: 0.990**
+- Analysis of 15,000+ simulated mission records across 680 drones.
+- Historical operational analysis covering 2021–2026.
+- Revenue trends and gross margin analysis.
+- Mission delay and failure analysis.
+- Manufacturer-wise performance comparison.
+- Maintenance requirement monitoring.
+- Interactive charts and year-based filtering.
 
-These values should be presented as a **proof of concept on synthetic data**, not real production performance.
+## Technology Stack
 
-### 2. AI-Assisted Mission Scheduling
-Instead of claiming an autonomous scheduler, the project builds a **risk-scoring layer**. Each candidate mission gets a pre-flight risk score from:
-- wind
-- signal strength
-- GPS accuracy
-- battery health/start level
-- payload utilization
-- maintenance status
-- days since service
+| Technology | Application |
+|---|---|
+| React.js | Component-based frontend development |
+| TypeScript | Type safety and structured data models |
+| Node.js | Server-side JavaScript runtime |
+| Express.js | REST API development |
+| Vite | Frontend development and build tooling |
+| CSS | Responsive user interface |
+| Python | Data processing and analytics |
+| SQL | Data querying and operational analysis |
+| JSON | Persistent workspace storage |
+| CSV | Historical operational datasets |
+| HTML | Original interactive analytics dashboard |
+| Git & GitHub | Version control |
 
-Recommendations:
-- **Schedule first** — low operational risk
-- **Review conditions** — moderate risk
-- **Defer / reassign** — high risk
+## System Architecture
 
-This converts raw telemetry into a planner-friendly queue.
-
-### 3. Fleet Optimization
-A drone-level optimization score combines:
-- utilization / mission count
-- mission success
-- battery health
-- gross margin
-- downtime
-- maintenance cost
-
-The score helps identify aircraft that should receive more missions versus aircraft that should be serviced or relieved.
-
-### 4. Multi-Vendor Interoperability
-DJI, Autel, Parrot, PX4 and ArduPilot records are normalized into one shared schema. The analysis compares common fields rather than vendor-specific labels, enabling one KPI layer for a mixed fleet.
-
-### 5. Autonomous Mission Planning Roadmap
-A practical roadmap is:
-**historical analytics → risk prediction → human-approved recommendations → route/slot optimization → controlled autonomous planning**.
-
-## Repository Structure
 ```text
-Vyorius_Drone_Operations_Analytics/
-├── data/
-│   ├── raw/                       # Original CSV
-│   └── processed/                 # KPI, trends, fleet scores, AI outputs
-├── sql/
-│   └── vyorius_business_queries.sql
-├── sql_outputs/                   # Saved KPI/query-result tables
-├── python/
-│   ├── eda_analysis.py
-│   └── ai_decision_support.py
-├── notebooks/
-│   └── vyorius_eda_business_analysis.ipynb
-├── dashboard/
-│   ├── powerbi_measures.dax
-│   ├── powerbi_build_guide.md
-│   └── interactive_dashboard.html
-├── images/
-├── docs/
-│   └── Vyorius_Drone_Operations_Project_Report.docx
-├── requirements.txt
-└── README.md
+User / Drone Operator
+          |
+          v
+React.js + TypeScript Frontend
+          |
+          | HTTP Requests / JSON Responses
+          v
+Node.js + Express.js Backend
+          |
+          +----------------------+
+          |                      |
+          v                      v
+JSON Workspace Storage    Historical CSV Data
+          |                      |
+          v                      v
+Partners & Missions       Operational Analytics
 ```
 
-## SQL Coverage
-The SQL file contains **25 business queries** covering:
-- executive KPIs
-- data quality
-- monthly and YoY revenue
-- manufacturer/model reliability
-- failure and delay root causes
-- weather/wind/battery risk
-- maintenance burden
-- fleet utilization
-- industry and plan economics
-- retention proxy
-- customer segmentation
-- operator performance
-- RTK effectiveness
-- payload utilization
-- mission profitability
-- geographic opportunity
-- rolling revenue
-- management exception lists
+The application follows a modular client-server architecture, separating frontend presentation, backend business logic and data storage.
 
-## Python EDA
-Run:
-```bash
-pip install -r requirements.txt
-python python/eda_analysis.py
-python python/ai_decision_support.py
-```
+## Core Technical Concepts
 
-Or open:
+- Component-based architecture
+- React Hooks: useState and useEffect
+- TypeScript interfaces and type safety
+- RESTful API development
+- CRUD operations
+- Asynchronous programming
+- Client-server communication
+- State management
+- Dynamic rendering and conditional filtering
+- Persistent file-based storage
+- Data aggregation and KPI computation
+- Backend unit testing
+
+## Project Structure
+
 ```text
-notebooks/vyorius_eda_business_analysis.ipynb
+DroneConnect/
+|
+|-- frontend/
+|   |-- src/
+|   |   |-- App.tsx
+|   |   |-- Charts.tsx
+|   |   |-- main.tsx
+|   |   |-- types.ts
+|   |   |-- api.ts
+|   |   |-- style.css
+|   |-- index.html
+|   |-- tsconfig.json
+|   |-- vite.config.ts
+|
+|-- backend/
+|   |-- server.js
+|   |-- store.js
+|   |-- analytics.js
+|   |-- seed.json
+|   |-- store.test.js
+|
+|-- dashboard/
+|-- data/
+|-- python/
+|-- notebooks/
+|-- sql/
+|-- sql_outputs/
+|-- images/
+|-- docs/
+|-- scripts/
+|-- package.json
+|-- README.md
 ```
 
-## Power BI Steps
-1. Open Power BI Desktop → **Get Data → Text/CSV**.
-2. Load `data/raw/vyorius_drone_operations_synthetic_2021_2026.csv`.
-3. In Power Query, set `mission_date` as Date and numeric KPI fields as Decimal/Whole Number.
-4. Create the Date table shown in `dashboard/powerbi_build_guide.md`.
-5. Create a one-to-many Date relationship.
-6. Paste measures from `dashboard/powerbi_measures.dax`.
-7. Build the five report pages from the guide.
-8. Create a report-page tooltip for richer hover details.
-9. Add slicers for year, manufacturer, model, industry, plan and mission type.
-10. Publish a screenshot/GIF to the README. If the data is safe to share, publish to Power BI Service and add the public portfolio link.
+## Installation & Setup
 
-## How to Upload This Project to GitHub
-### A. Create the repository
-1. GitHub → **New repository**.
-2. Repository name: `vyorius-drone-operations-analytics`
-3. Description: `End-to-end SQL, Python, Power BI and AI decision-support analysis of 15K+ drone missions.`
-4. Choose **Public** if the dataset is safe to share; otherwise keep data private/remove `data/raw`.
-5. Do **not** add another README if using this package.
+### Prerequisites
 
-### B. Upload through GitHub website
-1. Open the new repository.
-2. **Add file → Upload files**.
-3. Drag the **contents** of this project folder, preserving folders.
-4. Commit message: `Initial end-to-end analytics project`
-5. Click **Commit changes**.
+- Node.js 22.12 or newer
+- npm
+- Git
+- VS Code or another code editor
 
-### C. Recommended Git workflow
+### Clone the Repository
+
 ```bash
-git init
-git add .
-git commit -m "Initial end-to-end analytics project"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/vyorius-drone-operations-analytics.git
-git push -u origin main
+git clone https://github.com/Aastha-1605/Vyorius-drone-operations-analytics.git
 ```
 
-### D. Make the repository attractive
-- Pin the repository to your GitHub profile.
-- Add topics: `data-analytics`, `sql`, `python`, `power-bi`, `eda`, `machine-learning`, `drone-analytics`, `business-intelligence`.
-- Add the dashboard screenshot near the top of README.
-- Add a short **Key Insights** section before technical details.
-- Keep filenames clean and use relative image paths.
-- Do not upload proprietary or confidential internship data unless you have permission.
+### Navigate to the Project Directory
 
-## Interview Explanation — 60 Seconds
-> I analyzed 15,000 drone mission and telemetry records across a mixed fleet. I first created a KPI layer around mission success, delays, battery health, downtime, maintenance cost, revenue and margin. Then I used SQL for business questions such as vendor reliability, failure root causes, fleet utilization, industry economics and customer retention proxies. In Python I performed EDA and converted the analysis into a Power BI executive dashboard. For AI, I built a predictive-maintenance proof of concept using battery health, cycles and service history, and an AI-assisted scheduling score that prioritizes missions based on pre-flight risk such as wind, GPS, signal, battery and maintenance readiness. The final recommendations focused on predictive maintenance, workload balancing, cross-vendor telemetry standardization and a phased path toward autonomous mission planning.
+```bash
+cd Vyorius-drone-operations-analytics
+```
 
-## Tech Stack
-**SQL:** MySQL 8.0  
-**Python:** Pandas, NumPy, Matplotlib, Plotly, Scikit-learn  
-**BI:** Power BI, DAX, Power Query  
-**Concepts:** KPI design, EDA, RCA, customer/financial analytics, fleet optimization, predictive maintenance, AI-assisted scheduling
-
----
-*Portfolio project based on a synthetic dataset. Validate all operational/financial assumptions before using in a real flight operation.*
-
----
-
-## DroneConnect — React + TypeScript + Node.js extension
-
-A separate full-stack portfolio extension adds partner discovery, locally saved collaboration requests, mission CRUD and analytics driven by the existing processed CSVs. The original Python, SQL, notebook, data and Plotly dashboard remain unchanged. The partner and mission workspace is illustrative and not an official Vyorius product.
-
-Run from the repository root (Node.js 22.12+):
+### Install Dependencies
 
 ```bash
 npm install
+```
+
+### Run the Application
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:5173. See [DRONECONNECT_SETUP.md](DRONECONNECT_SETUP.md) for architecture, API endpoints, setup and interview study guide.
+The frontend and backend services will start simultaneously.
+
+### Application URLs
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend Health Check | http://localhost:5000/api/health |
+| Analytics API | http://localhost:5000/api/analytics |
+
+## Business Value
+
+DroneConnect explores how a unified digital platform can help drone businesses:
+
+- Discover relevant operational partners.
+- Coordinate cross-company missions.
+- Improve visibility into operational performance.
+- Identify maintenance and operational inefficiencies.
+- Support data-driven resource allocation.
+- Reduce fragmentation across the drone ecosystem.
+
+## Future Enhancements
+
+- User authentication and role-based access control.
+- PostgreSQL or MongoDB database integration.
+- Real-time drone telemetry integration.
+- AI-powered partner recommendations.
+- Predictive maintenance using machine learning.
+- Automated mission scheduling.
+- Live GPS tracking and geospatial visualization.
+- Cloud deployment and scalable infrastructure.
+
+## Project Context
+
+DroneConnect is an independent full-stack portfolio extension of the Vyorius Drone Operations Analytics project. The platform uses synthetic historical operational data and illustrative company profiles. Collaboration requests and mission records are stored locally, and the application does not directly control physical drones.
+
+## Author
+
+**Aastha Singh**
+
+B.Tech – Electronics and Communication Engineering (IoT)
+
+Netaji Subhas University of Technology (NSUT)
+
+[GitHub Profile](https://github.com/Aastha-1605)
