@@ -207,9 +207,7 @@ DroneConnect explores how a unified digital platform can help drone businesses:
 - Live GPS tracking and geospatial visualization.
 - Cloud deployment and scalable infrastructure.
 
-## Project Context
 
-DroneConnect is an independent full-stack portfolio extension of the Vyorius Drone Operations Analytics project. The platform uses synthetic historical operational data and illustrative company profiles. Collaboration requests and mission records are stored locally, and the application does not directly control physical drones.
 
 ## Author
 
@@ -219,4 +217,3 @@ B.Tech – Electronics and Communication Engineering (IoT)
 
 Netaji Subhas University of Technology (NSUT)
 
-[GitHub Profile](https://github.com/Aastha-1605)
