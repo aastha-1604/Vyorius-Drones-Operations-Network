@@ -1,4 +1,4 @@
-#Vyorius Drones | Drone Operations & Collaboration Platform
+Vyorius Drones | Drone Operations & Collaboration Platform
 
 A full-stack B2B drone operations and collaboration platform designed to streamline cross-company partnerships, mission management and data-driven fleet intelligence.
 
