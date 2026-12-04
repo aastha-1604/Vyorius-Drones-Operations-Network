@@ -1,0 +1,16 @@
+{
+  "companies": [
+    {"id":1,"name":"AgriFly","sector":"Agriculture","location":"Punjab","fleetSize":24,"description":"Crop health surveys and precision agriculture.","capabilities":["Multispectral imaging","Crop mapping"]},
+    {"id":2,"name":"SkyLogistics","sector":"Logistics","location":"Delhi NCR","fleetSize":18,"description":"Last-mile delivery and aerial logistics support.","capabilities":["Payload transport","Route planning"]},
+    {"id":3,"name":"AeroSurvey","sector":"Infrastructure Inspection","location":"Maharashtra","fleetSize":12,"description":"Infrastructure inspection, mapping and asset monitoring.","capabilities":["Photogrammetry","Thermal inspection"]},
+    {"id":4,"name":"GridWatch","sector":"Energy & Utilities","location":"Gujarat","fleetSize":16,"description":"Inspection of power lines and renewable energy assets.","capabilities":["Thermal imaging","Asset inspection"]},
+    {"id":5,"name":"RescueAir","sector":"Public Safety","location":"Karnataka","fleetSize":10,"description":"Aerial situational awareness for emergency teams.","capabilities":["Search support","Aerial imaging"]},
+    {"id":6,"name":"TerraMap","sector":"Mining","location":"Rajasthan","fleetSize":14,"description":"Site mapping and stockpile volume estimation.","capabilities":["Terrain mapping","3D surveys"]}
+  ],
+  "requests": [],
+  "missions": [
+    {"id":"mission-1","name":"Crop health survey","companyId":1,"location":"Ludhiana","date":"2026-12-10","status":"Planned"},
+    {"id":"mission-2","name":"Warehouse route survey","companyId":2,"location":"Gurugram","date":"2026-12-12","status":"In progress"},
+    {"id":"mission-3","name":"Bridge inspection","companyId":3,"location":"Pune","date":"2026-12-01","status":"Completed"}
+  ]
+}

@@ -1,0 +1,11 @@
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.pyc
+.env
+
+# DroneConnect
+node_modules/
+frontend/dist/
+backend/workspace.json
+backend/workspace.json.tmp
